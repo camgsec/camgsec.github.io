@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cameron Gardner — Cybersecurity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #0d1117;
+    --surface:  #010409;
+    --border:   #21262d;
+    --text:     #e6edf3;
+    --muted:    #8b949e;
+    --dim:      #484f58;
+    --sky:      #87ceeb;
+    --sky-soft: #5ba8c4;
+    --green:    #3fb950;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Courier Prime', monospace;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  ::selection { background: var(--sky); color: #000; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(13,17,23,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-name {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--sky);
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sky); }
+
+  /* HERO */
+  .hero {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 14rem 4rem 8rem;
+  }
+  .hero-label {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    color: var(--sky);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--sky);
+  }
+  h1 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: clamp(3.5rem, 9vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 2rem;
+    color: var(--text);
+  }
+  h1 .hl { color: var(--sky); }
+  .hero-bio {
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.9;
+    margin-bottom: 3rem;
+  }
+  .hero-bio strong { color: var(--text); font-weight: 400; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-block;
+    padding: 0.65rem 1.75rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--sky); border-color: var(--sky); color: #0d1117; }
+  .btn-primary:hover { background: transparent; color: var(--sky); }
+  .btn-ghost { background: transparent; border-color: var(--border); color: var(--muted); }
+  .btn-ghost:hover { border-color: var(--sky); color: var(--sky); }
+
+  /* STATUS ROW */
+  .status-row {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 4rem 6rem;
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+  .status-item {
+    flex: 1;
+    padding: 1.25rem 1.5rem;
+    border-right: 1px solid var(--border);
+  }
+  .status-item:last-child { border-right: none; }
+  .status-val {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--sky);
+    margin-bottom: 4px;
+  }
+  .status-lbl {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* SECTION */
+  section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 5rem 4rem;
+    border-top: 1px solid var(--border);
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .section-num {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--sky);
+  }
+  h2 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text);
+  }
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* SKILLS */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+  .skill-item {
+    padding: 1.25rem 1.5rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-item:nth-child(even) { border-right: none; }
+  .skill-item:nth-last-child(-n+2) { border-bottom: none; }
+  .skill-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+  }
+  .skill-bar-track {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 0.4rem;
+    position: relative;
+  }
+  .skill-bar-fill {
+    position: absolute;
+    top: 0; left: 0;
+    height: 1px;
+    background: var(--sky);
+  }
+  .skill-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+  .stag {
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+  }
+
+  /* PROJECTS */
+  .projects { display: flex; flex-direction: column; }
+  .project-row {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    gap: 1.5rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .project-row:last-child { border-bottom: none; }
+  .proj-num {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--sky);
+    letter-spacing: 2px;
+    padding-top: 3px;
+  }
+  .proj-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+  .proj-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .proj-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-top: 0.6rem;
+  }
+  .ptag {
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 1px 6px;
+  }
+  .proj-status {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--green);
+    white-space: nowrap;
+    padding-top: 3px;
+  }
+
+  /* CERTIFICATIONS */
+  .cert-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); }
+  .cert-row {
+    display: grid;
+    grid-template-columns: 6rem 1fr 4rem;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .cert-row:last-child { border-bottom: none; }
+  .cert-name-s {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 1px;
+  }
+  .cert-org {
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+  .cert-track {
+    height: 1px;
+    background: var(--border);
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .cert-fill-bar {
+    position: absolute;
+    top: 0; left: 0;
+    height: 1px;
+    background: var(--sky);
+  }
+  .cert-sublabel {
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+  .cert-pct-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--sky);
+    text-align: right;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+  .contact-block {
+    padding: 1.25rem 1.5rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-block:nth-child(even) { border-right: none; }
+  .contact-block:nth-last-child(-n+2) { border-bottom: none; }
+  .contact-lbl {
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .contact-val { font-size: 0.82rem; color: var(--sky); }
+  .contact-val a { color: inherit; text-decoration: none; }
+  .contact-val a:hover { text-decoration: underline; }
+
+  /* FOOTER */
+  footer {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p { font-size: 0.65rem; letter-spacing: 2px; color: var(--dim); text-transform: uppercase; }
+  footer span { color: var(--sky); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade { opacity: 0; animation: fadeUp 0.6s forwards; }
+  .fade:nth-child(1) { animation-delay: 0.1s; }
+  .fade:nth-child(2) { animation-delay: 0.25s; }
+  .fade:nth-child(3) { animation-delay: 0.4s; }
+  .fade:nth-child(4) { animation-delay: 0.55s; }
+
+  @media (max-width: 680px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 9rem 1.5rem 4rem; }
+    section { padding: 3.5rem 1.5rem; }
+    .status-row { padding: 0 1.5rem 4rem; flex-direction: column; }
+    .status-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .status-item:last-child { border-bottom: none; }
+    .skill-grid { grid-template-columns: 1fr; }
+    .project-row { grid-template-columns: 2.5rem 1fr; }
+    .proj-status { display: none; }
+    .cert-row { grid-template-columns: 5rem 1fr 3rem; gap: 1rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">0xCamGSec</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-label fade">Cybersecurity Researcher &amp; Student</div>
+  <h1 class="fade">Cameron<br><span class="hl">Gardner.</span></h1>
+  <p class="hero-bio fade">
+    Aspiring cybersecurity professional based in <strong>Sydney, Australia</strong>, developing offensive and defensive security skills through <strong>Hack The Box</strong>, industry certifications and hands-on lab work. Leveraging AI-assisted tooling to accelerate learning and build a professional security practice.
+  </p>
+  <div class="hero-actions fade">
+    <a href="#projects" class="btn btn-primary">View Projects</a>
+    <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+  </div>
+</div>
+
+<div class="status-row">
+  <div class="status-item">
+    <div class="status-val">HTB</div>
+    <div class="status-lbl">Active Player</div>
+  </div>
+  <div class="status-item">
+    <div class="status-val">OSCP</div>
+    <div class="status-lbl">In Progress</div>
+  </div>
+  <div class="status-item">
+    <div class="status-val">Sydney</div>
+    <div class="status-lbl">Australia</div>
+  </div>
+  <div class="status-item">
+    <div class="status-val">Open</div>
+    <div class="status-lbl">To Opportunities</div>
+  </div>
+</div>
+
+<section id="skills">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <h2>Skills</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="skill-grid">
+    <div class="skill-item">
+      <div class="skill-name">Penetration Testing</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="width:60%"></div></div>
+      <div class="skill-tags"><span class="stag">PTES</span><span class="stag">Metasploit</span><span class="stag">Nmap</span></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">Web Application Security</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="width:65%"></div></div>
+      <div class="skill-tags"><span class="stag">OWASP Top 10</span><span class="stag">Burp Suite</span></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">Network Analysis</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="width:55%"></div></div>
+      <div class="skill-tags"><span class="stag">Wireshark</span><span class="stag">TCP/IP</span></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">Active Directory</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="width:40%"></div></div>
+      <div class="skill-tags"><span class="stag">BloodHound</span><span class="stag">Kerberoasting</span></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">Scripting &amp; Automation</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="width:45%"></div></div>
+      <div class="skill-tags"><span class="stag">Python</span><span class="stag">Bash</span></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">Defensive Security</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="width:40%"></div></div>
+      <div class="skill-tags"><span class="stag">SIEM</span><span class="stag">Log Analysis</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <h2>Projects</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="projects">
+    <div class="project-row">
+      <div class="proj-num">01</div>
+      <div>
+        <div class="proj-title">HTB Machine Writeups</div>
+        <div class="proj-desc">Detailed methodology writeups for retired Hack The Box machines. Full kill chain documented — enumeration, foothold, privilege escalation — published post-retirement in line with responsible disclosure.</div>
+        <div class="proj-tags"><span class="ptag">HTB</span><span class="ptag">Pentesting</span><span class="ptag">Documentation</span></div>
+      </div>
+      <div class="proj-status">● Live</div>
+    </div>
+    <div class="project-row">
+      <div class="proj-num">02</div>
+      <div>
+        <div class="proj-title">Recon Automation Pipeline</div>
+        <div class="proj-desc">Python tool chaining Nmap, Gobuster and WhatWeb into a single automated recon run. Outputs a structured JSON report for fast target assessment and documentation.</div>
+        <div class="proj-tags"><span class="ptag">Python</span><span class="ptag">Automation</span><span class="ptag">GitHub</span></div>
+      </div>
+      <div class="proj-status">● Active</div>
+    </div>
+    <div class="project-row">
+      <div class="proj-num">03</div>
+      <div>
+        <div class="proj-title">Active Directory Home Lab</div>
+        <div class="proj-desc">VirtualBox environment with Windows Server 2022 domain controller and two Windows 10 clients. Practice environment for Kerberoasting, Pass-the-Hash and BloodHound enumeration.</div>
+        <div class="proj-tags"><span class="ptag">Active Directory</span><span class="ptag">Lab</span><span class="ptag">VirtualBox</span></div>
+      </div>
+      <div class="proj-status">● Running</div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="contact">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <h2>Contact</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-block">
+      <span class="contact-lbl">Email</span>
+      <div class="contact-val"><a href="mailto:cameron.gardner.sec@gmail.com">cameron.gardner.sec@gmail.com</a></div>
+    </div>
+    <div class="contact-block">
+      <span class="contact-lbl">GitHub</span>
+      <div class="contact-val"><a href="https://github.com/camgsec" target="_blank">github.com/camgsec</a></div>
+    </div>
+    <div class="contact-block">
+      <span class="contact-lbl">Hack The Box</span>
+      <div class="contact-val"><a href="https://app.hackthebox.com/profile/0" target="_blank">app.hackthebox.com/profile</a></div>
+    </div>
+    <div class="contact-block">
+      <span class="contact-lbl">LinkedIn</span>
+      <div class="contact-val"><a href="https://linkedin.com/in/yourname" target="_blank">linkedin.com/in/yourname</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Cameron Gardner</span></p>
+  <p>Cybersecurity Portfolio</p>
+</footer>
+
+</body>
+</html>
